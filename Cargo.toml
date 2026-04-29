@@ -1,0 +1,48 @@
+[package]
+name = "stratum-solo"
+version = "1.0.0"
+edition = "2021"
+description = "Stratum V1 Solo Mining Server for SHA-256 coins (Bitcoin-compatible)"
+authors = ["Stratum Solo Miner"]
+readme = "README.md"
+
+[[bin]]
+name = "stratum-solo"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# HTTP client for Bitcoin RPC
+reqwest = { version = "0.12", features = ["json"] }
+
+# Cryptography
+sha2 = "0.10"
+hex = "0.4"
+
+# Bitcoin address handling (P2PKH, P2SH, P2WPKH, P2TR)
+bitcoin = { version = "0.31", features = ["serde"] }
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Utilities
+rand = "0.8"
+toml = "0.8"
+chrono = "0.4"
+clap = { version = "4", features = ["derive"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

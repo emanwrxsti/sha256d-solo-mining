@@ -1,0 +1,49 @@
+# ============================================================
+#  Stratum V1 Solo Mining Server — Configuration
+# ============================================================
+
+[server]
+# Host/IP to listen on. Use "0.0.0.0" to accept from any IP.
+host = "0.0.0.0"
+# Stratum port (standard is 3333)
+port = 3333
+
+[bitcoin]
+# URL to your Bitcoin full node's JSON-RPC interface
+rpc_url = "http://127.0.0.1:8332"
+# Set these in your bitcoin.conf as well:
+#   rpcuser=your_rpc_user
+#   rpcpassword=your_rpc_password
+rpc_user = "your_rpc_user"
+rpc_password = "your_rpc_password"
+
+[mining]
+# Coin name for display purposes
+coin_name = "Bitcoin"
+
+# Initial share difficulty sent to miners.
+# Adjust based on miner hashrate:
+#   GPU ~100-1000, ASIC ~1000-65536+
+default_difficulty = 1024.0
+
+# Minimum and maximum share difficulty for vardiff
+vardiff_min = 64.0
+vardiff_max = 131072.0
+
+# Target share submission rate in seconds (for vardiff)
+vardiff_target_shares_per_min = 20.0
+
+# How often to poll the node for new block templates (milliseconds)
+# 500ms is aggressive but ensures fast new-block detection
+poll_interval_ms = 500
+
+# Maximum number of active jobs to keep per session
+# (older jobs beyond this are rejected)
+max_active_jobs = 8
+
+# Network type: "mainnet", "testnet", "signet", "regtest"
+network = "mainnet"
+
+# Optional: override default share difficulty per-worker
+# Workers connect with format: address.workername
+# Example: 1A1zP1eP5QGefi2DMPTfTL5SLmv7Divf3N.worker1
